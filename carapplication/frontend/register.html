@@ -1,0 +1,22 @@
+<h2>Register</h2>
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+<button onclick="register()">Register</button>
+
+<script>
+const API="http://localhost:5000";
+
+function register(){
+  fetch(API+"/register",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      username:username.value,
+      password:password.value
+    })
+  })
+  .then(res=>res.text())
+  .then(data=>alert(data));
+}
+</script>
+

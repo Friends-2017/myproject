@@ -1,0 +1,36 @@
+<h2>Car Store</h2>
+<div id="cars"></div>
+
+<script>
+const API="http://localhost:5000";
+const token=localStorage.getItem("token");
+
+fetch(API+"/cars")
+.then(res=>res.json())
+.then(data=>{
+  const div=document.getElementById("cars");
+  data.forEach(car=>{
+    div.innerHTML+=`
+      <div>
+        <img src="${car.image}" width="200"><br>
+        ${car.name} - ₹${car.price}
+        <button onclick="addToCart(${car.id})">Add to Cart</button>
+      </div><hr>
+    `;
+  });
+});
+
+function addToCart(id){
+  fetch(API+"/cart",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "authorization":token
+    },
+    body:JSON.stringify({car_id:id})
+  })
+  .then(res=>res.text())
+  .then(data=>alert(data));
+}
+</script>
+
