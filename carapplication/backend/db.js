@@ -1,10 +1,11 @@
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-  host: "database-1.cjsyem86usmh.ap-south-1.rds.amazonaws.com",
-  user: "admin",
-  password: "Arun2026",
-  database: "carapp"
+  host: process.env.DB_Host,
+  user: process.env.DB_User,
+  password: process.env.DB_Password,
+  database: process.env.DB_Name,
+  port: process.env.DB_Port,	
 });
 
 db.connect(err => {

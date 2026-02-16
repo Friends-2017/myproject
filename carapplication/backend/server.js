@@ -8,7 +8,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const SECRET = "arunsecret";
+const SECRET = process.env.JWT_SECRET;
 const PORT = 5000;
 
 function authenticate(req, res, next) {
