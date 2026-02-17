@@ -22,7 +22,7 @@ function authenticate(req, res, next) {
   });
 }
 
-app.post("/register", async (req, res) => {
+app.post("api/register", async (req, res) => {
   const { username, password } = req.body;
   const hashed = await bcrypt.hash(password, 10);
 
@@ -36,7 +36,7 @@ app.post("/register", async (req, res) => {
   );
 });
 
-app.post("/login", (req, res) => {
+app.post("api/login", (req, res) => {
   const { username, password } = req.body;
 
   db.query("SELECT * FROM users WHERE username=?", [username], async (err, result) => {
@@ -50,7 +50,7 @@ app.post("/login", (req, res) => {
   });
 });
 
-app.get("/cars", (req, res) => {
+app.get("api/cars", (req, res) => {
   db.query("SELECT * FROM cars", (err, results) => {
     res.json(results);
   });
